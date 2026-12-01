@@ -1,0 +1,56 @@
+TEAMFLOW WORKSPACE – SECURITY ASSESSMENT
+
+1. Purpose of the Assessment
+
+The purpose of this assessment is to examine the security of the TeamFlow Workspace API and explain how different users can access the system safely.
+
+2. Access Control Structure
+
+The application uses three user roles:
+
+- Admin: Has complete access to projects, members, and reports.
+- Manager: Can view project information, team members, and reports.
+- Member: Can only access project information.
+
+3. Protected API Resources
+
+The following endpoints require additional protection:
+
+- /api/members
+- /api/reports
+
+These endpoints contain information that should not be available to every user. Only Admin and Manager accounts are permitted to access them.
+
+4. Possible Security Problems
+
+5. Weak Authentication
+   Risk: Unauthorized users may enter the system.
+   Solution: Require valid authentication tokens.
+
+6. Incorrect Permissions
+   Risk: A Member may gain access to restricted information.
+   Solution: Check the user's role before allowing access.
+
+7. Exposed Credentials
+   Risk: Stolen tokens may allow attackers to use another account.
+   Solution: Keep credentials in protected environment variables and GitHub Secrets.
+
+8. Information Disclosure
+   Risk: Private team data may become visible to unauthorized users.
+   Solution: Protect sensitive endpoints and limit returned information.
+
+9. Repeated Login Attempts
+   Risk: Attackers may try many credentials until they find a valid one.
+   Solution: Use rate limiting and monitor suspicious requests.
+
+10. Recommended Improvements
+
+- Use HTTPS to protect data during transmission.
+- Change access tokens periodically.
+- Avoid storing credentials directly in source code.
+- Record and review suspicious activity.
+- Test permissions for all three user roles.
+
+6. Final Assessment
+
+The TeamFlow Workspace API uses role-based permissions to separate user access. This approach helps protect team information and limits sensitive operations to authorized users. Additional security testing is necessary to confirm that all restrictions work correctly.
