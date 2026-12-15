@@ -1,0 +1,69 @@
+TEAMFLOW WORKSPACE
+DATA STORAGE STRATEGY
+
+1. Project Data Requirements
+
+TeamFlow Workspace is designed to organize projects, manage team members, and provide project reports. The storage system must support these operations while keeping information available and consistent.
+
+2. Database Selection
+
+MongoDB – Main Database
+
+MongoDB is selected as the primary database for TeamFlow Workspace.
+
+Reasons for this selection:
+
+- Project records can be stored as flexible documents.
+- Team member information can be maintained separately.
+- Project details and status information can be updated easily.
+- The document structure is suitable for future expansion.
+
+Redis – Performance Layer
+
+Redis is proposed as an additional storage component for temporary information.
+
+Its possible uses include:
+
+- Keeping frequently requested project data.
+- Reducing repeated database requests.
+- Improving response time for common API operations.
+- Managing temporary cached results.
+
+3. Data Organization
+
+TeamFlow information is divided into the following groups:
+
+A. Project Records
+Project identifiers, names, descriptions, and current statuses.
+
+B. Team Member Records
+Member identifiers, names, roles, and project assignments.
+
+C. Reporting Information
+Project statistics and calculated values used by the reporting endpoint.
+
+D. Temporary Information
+Frequently accessed results that can be stored in Redis for a limited period.
+
+4. Data Update Strategy
+
+When project or member information changes, MongoDB remains the authoritative source.
+
+Any related cached information in Redis must be refreshed or invalidated to prevent outdated results from being returned.
+
+5. Backup and Recovery
+
+- Schedule regular MongoDB backups.
+- Keep backup copies in a separate secure location.
+- Test the restoration process periodically.
+- Do not use Redis as the permanent storage location for important project records.
+
+6. Final Architecture Decision
+
+MongoDB will serve as the main data storage solution, while Redis will be considered an optional caching component.
+
+This combination provides flexible document storage and a possible performance improvement for frequently accessed information.
+
+The proposed architecture can support the future growth of TeamFlow Workspace.
+
+Note: This document describes the proposed storage strategy. Actual database and cache integration requires a separate implementation and testing process.
