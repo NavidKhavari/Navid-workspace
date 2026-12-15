@@ -1,0 +1,91 @@
+TEAMFLOW WORKSPACE
+AI REPORT ASSISTANT – FEATURE BLUEPRINT
+
+1. Feature Description
+
+The proposed feature is an AI-powered project report assistant. It helps project managers understand project progress by analyzing project information and generating readable summaries.
+
+2. Required Input
+
+The AI component receives:
+
+- Project name
+- Current project status
+- Project description
+- Number of assigned team members
+- Available progress information
+- Report generation period
+
+3. Prompt Specification
+
+System Prompt:
+
+"You are an AI project reporting assistant for TeamFlow Workspace. Analyze the provided project information and prepare a concise management report. Identify progress, possible concerns, and practical recommendations. Do not invent missing information. If important information is unavailable, clearly mention it."
+
+4. Expected AI Output
+
+The assistant should generate the following sections:
+
+- Project Summary
+- Current Progress
+- Identified Concerns
+- Recommended Actions
+
+Example output:
+
+Project Summary:
+The website redesign project is currently in progress.
+
+Current Progress:
+The project has active development tasks.
+
+Identified Concerns:
+The available information is insufficient to determine whether the project is behind schedule.
+
+Recommended Actions:
+Review pending tasks and update their completion status.
+
+5. Output Validation
+
+The application must check the AI response before displaying it.
+
+Validation requirements:
+
+- All required report sections must exist.
+- The response must contain readable text.
+- Missing project information must not be replaced with invented facts.
+- Empty or incomplete responses must be rejected.
+- API errors and timeouts must be handled safely.
+
+6. Demonstration Plan
+
+The feature can be demonstrated through these steps:
+
+1. Select a project in TeamFlow Workspace.
+
+2. Collect its available project information.
+
+3. Send the information to the AI service.
+
+4. Receive the generated report.
+
+5. Validate the response.
+
+6. Display the summary and recommendations.
+
+7. Expected Benefits
+
+- Faster project status reviews.
+- Easier identification of project concerns.
+- Better management decisions.
+- Clearer communication between team members.
+
+8. Limitations
+
+The quality of the generated report depends on the accuracy and completeness of the project information. AI-generated recommendations should be reviewed by a project manager before taking action.
+
+9. Conclusion
+
+The AI Report Assistant is designed to improve project monitoring in TeamFlow Workspace. It transforms available project information into structured summaries and practical recommendations.
+
+This document describes the feature design. Connecting an actual AI service is a separate implementation task.
